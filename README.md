@@ -5,14 +5,21 @@ Corevista uses a role-based login gateway that routes each user to a dedicated p
 1. Portal Selector
 <img width="1755" height="872" alt="image" src="https://github.com/user-attachments/assets/7246289c-3ada-4753-a446-a02b4bcceadf" />
 2. Admin Portal
+
 <img width="886" height="836" alt="image" src="https://github.com/user-attachments/assets/e5e24168-7968-4601-a26d-c0d8b9aed8dc" />
+
 Dedicated sign-in for administrators with full access to dataset management, user management, and uploading/assigning/deleting Purchase Bills.
-4. Analyst Portal
+3. Analyst Portal
+
 <img width="735" height="847" alt="image" src="https://github.com/user-attachments/assets/cdbfa5a3-fc3f-4948-914f-300fad44db10" />
+
 Dedicated sign-in for analysts focused on the Overall Summary, operational analytics, market simulations, and custom reports (restricted from `/api/bills/`).
-6. Viewer Portal
+4. Viewer Portal
+
 <img width="697" height="846" alt="image" src="https://github.com/user-attachments/assets/fb351a13-0b73-4c4c-ac7a-7e0e7441eae5" />
+
 Dedicated read-only sign-in for viewers to preview and download only the Purchase Bills specifically assigned to their account.
+
 Sign up page with OTP verification-
 <img width="602" height="791" alt="image" src="https://github.com/user-attachments/assets/b589cf76-6596-4328-80c5-14f65659ca60" />
 Dashboard Page-
