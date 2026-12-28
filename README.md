@@ -11,11 +11,15 @@ Corevista uses a role-based login gateway that routes each user to a dedicated p
 <img width="886" height="836" alt="image" src="https://github.com/user-attachments/assets/e5e24168-7968-4601-a26d-c0d8b9aed8dc" />
 
 Dedicated sign-in for administrators with full access to dataset management, user management, and uploading/assigning/deleting Purchase Bills.
+
+
 3. Analyst Portal
 
 <img width="735" height="847" alt="image" src="https://github.com/user-attachments/assets/cdbfa5a3-fc3f-4948-914f-300fad44db10" />
 
 Dedicated sign-in for analysts focused on the Overall Summary, operational analytics, market simulations, and custom reports (restricted from `/api/bills/`).
+
+
 4. Viewer Portal
 
 <img width="697" height="846" alt="image" src="https://github.com/user-attachments/assets/fb351a13-0b73-4c4c-ac7a-7e0e7441eae5" />
@@ -23,20 +27,47 @@ Dedicated sign-in for analysts focused on the Overall Summary, operational analy
 Dedicated read-only sign-in for viewers to preview and download only the Purchase Bills specifically assigned to their account.
 
 Sign up page with OTP verification-
+
 <img width="602" height="791" alt="image" src="https://github.com/user-attachments/assets/b589cf76-6596-4328-80c5-14f65659ca60" />
+
+
 Dashboard Page-
+
 <img width="1887" height="862" alt="image" src="https://github.com/user-attachments/assets/9061f1d1-445c-42ae-9015-2a7d7d73bbe3" />
+
+
 Dataset uploads for Data Explore-
+
 <img width="1886" height="842" alt="image" src="https://github.com/user-attachments/assets/57ef0e80-1684-42a8-9a57-ed5dd912bc38" />
+
+
+
 Data Explorer-
+
 This workspace enables authorized users (Admin and Analyst) to upload, manage, and inspect operational datasets directly inside Corevista.
+
+
 <img width="1881" height="862" alt="image" src="https://github.com/user-attachments/assets/2b3fa9e3-37c8-4640-a222-31b92687c13b" />
+
+
 <img width="1881" height="853" alt="image" src="https://github.com/user-attachments/assets/59a313c3-6a18-42b5-a018-4e4f6fc5ba9d" />
+
+
 Overall summary with interactive Chatbot-
+
+
 <img width="1877" height="855" alt="image" src="https://github.com/user-attachments/assets/d719a05b-3fff-4816-ad27-1a10921d7926" />
+
+
 Analytics studio-
+
+
 The Analytics Studio provides interactive visualizations, trend analysis, forecasting, and anomaly detection over your active operational dataset.
+
+
 <img width="1877" height="807" alt="image" src="https://github.com/user-attachments/assets/1b39f009-4a26-4c78-bbfd-5e49e183df41" />
+
+
 * Interactive Overview & KPIs: Tracks headline operational metrics and gives quick access to dataset-level analytics controls.
 <img width="1577" height="832" alt="image" src="https://github.com/user-attachments/assets/eee9b4e5-9601-479d-81f0-58208d1cc11d" />
 * Category Breakdown & Distributions: Compares performance across key dimensions such as cities, regions, or grades to spot top contributors and concentrations.
