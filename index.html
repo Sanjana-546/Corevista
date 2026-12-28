@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corevista | Dataset &amp; Operations Explorer</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<main id="loginScreen" class="login-screen" hidden>
+  <section class="login-card" aria-labelledby="loginHeading">
+    <a class="login-brand" href="/" aria-label="Corevista home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>Corevista</span>
+    </a>
+    <div class="login-intro">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1 id="loginHeading">Sign in for dataset access</h1>
+      <p>Your workspace and local warehouse tools remain available without signing in.</p>
+    </div>
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="login-field">
+        <label for="username">Username or email</label>
+        <input id="username" name="username" type="text" placeholder="Enter your username or email" autocomplete="username" aria-describedby="usernameError" />
+        <span class="field-error" id="usernameError"></span>
+      </div>
+      <div class="login-field">
+        <label for="password">Password</label>
+        <div class="password-input-wrap">
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" aria-describedby="passwordError" />
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <span class="field-error" id="passwordError"></span>
+      </div>
+      <div id="loginMessage" class="login-message" role="alert" aria-live="polite"></div>
+      <button type="submit" id="loginButton" class="login-submit">
+        <span id="loginButtonText">Log In</span>
+      </button>
+    </form>
+    <button type="button" id="dismissLoginBtn" class="secondary">Continue without signing in</button>
+    <p class="login-footer">Sign-in is only needed for protected dataset operations.</p>
+  </section>
+</main>
+
+<div class="app-shell" id="dashboardShell">
+  <aside class="sidebar">
+    <a class="sidebar-brand" href="#dashboardHome" aria-label="Corevista dashboard">
+      <span class="sidebar-brand-mark" aria-hidden="true">C</span>
+      <span>Corevista</span>
+    </a>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a class="sidebar-link active" data-view="dashboard" href="#dashboardHome" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="sidebar-link" data-view="datasets" href="#datasetsView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+        <span>Data Explorer</span>
+      </a>
+      <a class="sidebar-link" data-view="explorer" href="#explorerView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m6-11v11"/></svg>
+        <span>Row Explorer</span>
+      </a>
+      <a class="sidebar-link" data-view="overall-summary" href="#overallSummarySection">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 12h6M7 16h8"/><circle cx="17" cy="16" r="2"/></svg>
+        <span>Overall Summary</span>
+      </a>
+      <a class="sidebar-link" data-view="market-studio" href="#marketStudioSection">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-7"/><path d="M7 8h.01"/></svg>
+        <span>Market Studio</span>
+      </a>
+      <a class="sidebar-link" data-view="analytics-studio" href="/analytics">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>
+        <span>Analytics Studio</span>
+      </a>
+      <a class="sidebar-link" data-view="warehouse-drivers" href="#warehouseDriversView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6M8 9h.01M16 9h.01"/></svg>
+        <span>Warehouse &amp; Drivers</span>
+      </a>
+      <a class="sidebar-link" data-view="tableau" href="#tableauSection">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h8"/></svg>
+        <span>Tableau</span>
+      </a>
+      <a class="sidebar-link" data-view="purchase-bills" href="#purchaseBillsView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
+        <span>Purchase Bills</span>
+      </a>
+      <a class="sidebar-link" data-view="reports" href="#reportsView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
+        <span>Reports</span>
+      </a>
+      <a class="sidebar-link" data-view="profile" href="#profileView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>Profile</span>
+      </a>
+      <a class="sidebar-link" data-view="user-management" href="/admin/users">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M18 8v6m-3-3h6"/></svg>
+        <span>User Management</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sidebar-status-dot"></span>
+      <span>Workspace ready</span>
+    </div>
+  </aside>
+  <div class="dashboard-main">
+  <header class="topbar">
+    <div class="topbar-title">
+      <div class="breadcrumb"><span>Home</span><span class="breadcrumb-separator">›</span><strong id="breadcrumbCurrent">Dashboard</strong></div>
+      <h1 id="topbarHeading">Dashboard</h1>
+    </div>
+    <div class="topbar-actions">
+      <div class="user-greeting">
+        <span id="userGreeting">Welcome</span>
+        <strong id="currentUsername"></strong>
+      </div>
+      <span id="authBadge" class="badge">Local workspace</span>
+      <a id="adminUsersLink" class="secondary" href="/admin/users" hidden>User Management</a>
+      <a id="switchPortalBtn" class="secondary" href="/login" hidden>Switch Portal</a>
+      <button type="button" id="openLoginBtn" class="secondary">Sign in for datasets</button>
+      <button type="button" id="logoutBtn" class="logout-button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-content" id="dashboardHome">
+  <div id="dashboardView" class="view-panel">
+  <section class="dashboard-intro">
+    <div>
+      <p class="dashboard-eyebrow">OVERVIEW</p>
+      <h2>Your operations at a glance</h2>
+      <p>Track dataset performance and explore the details that matter.</p>
+    </div>
+  </section>
+
+  <section class="dataset-overview" id="datasetSection" aria-label="Active dataset">
+    <div class="dataset-status-card card">
+      <div class="dataset-card-heading">
+        <div>
+          <p class="section-eyebrow">ACTIVE DATASET</p>
+          <h2 id="activeDatasetName">No dataset selected</h2>
+        </div>
+        <span class="dataset-state"><span></span><span id="datasetStateLabel">No dataset</span></span>
+      </div>
+      <div class="dataset-meta">
+        <div><span>Dataset ID</span><strong id="activeDatasetId">—</strong></div>
+        <div><span>Rows loaded</span><strong id="activeDatasetRows">0</strong></div>
+      </div>
+      <div class="dataset-controls">
+        <label class="dataset-select-label" for="datasetId">Switch dataset</label>
+        <select id="datasetId" aria-label="Select dataset" disabled>
+          <option value="">Login to list datasets</option>
+        </select>
+        <button type="button" id="refreshBtn" class="refresh-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+          Refresh Data
+        </button>
+        <button type="button" id="syncTodayDataBtn" class="secondary sync-button" disabled>Sync Today's Data</button>
+        <button type="button" id="syncBtn" class="secondary sync-button">Auto-Sync: OFF</button>
+      </div>
+      <div id="statusBar" class="status-bar">
+        <span id="statusText">Workspace ready. Sign in only to access protected datasets.</span>
+        <span id="rowCounter">0 rows</span>
+      </div>
+      <div id="emptyDatasetPrompt" class="empty-dataset-prompt" hidden>
+        <strong>No dataset yet</strong>
+        <span>Upload a CSV or XLSX file to start exploring your operations.</span>
+        <button type="button" class="upload-prompt-link" id="uploadDatasetPromptBtn">Upload a dataset</button>
+      </div>
+    </div>
+    <div class="dataset-manage-card card">
+      <div class="upload-card-icon" aria-hidden="true">⌁</div>
+      <h2>Manage your data</h2>
+      <p>Upload a spreadsheet or switch between saved datasets.</p>
+      <button type="button" id="manageDatasetsBtn" class="manage-datasets-button">Open Datasets &amp; Upload</button>
+    </div>
+  </section>
+
+  <section id="marketStudioSection" class="market-controls card" data-market-controls aria-label="Daily market controls">
+    <div class="market-controls-heading">
+      <div>
+        <p class="section-eyebrow">MARKET OUTPUT ENGINE</p>
+        <h2>Daily market controls</h2>
+        <p>Choose a scenario date; market changes apply across the full dataset.</p>
+      </div>
+      <label class="market-mode-label">Mode
+        <select data-market-mode aria-label="Market output mode">
+          <option value="baseline">Baseline</option>
+          <option value="feed">Daily Market Feed</option>
+          <option value="custom">Custom Market Simulation</option>
+        </select>
+      </label>
+    </div>
+    <div class="market-date-row">
+      <label>Market date
+        <span class="market-date-control">
+          <button type="button" class="secondary market-step" data-market-step="-1" aria-label="Previous day">‹</button>
+          <input type="date" data-market-date aria-label="Market date" />
+          <button type="button" class="secondary market-step" data-market-step="1" aria-label="Next day">›</button>
+        </span>
+      </label>
+      <div class="market-presets" aria-label="Market presets">
+        <button type="button" class="secondary" data-market-preset="baseline">Reset Baseline</button>
+        <button type="button" class="secondary" data-market-preset="freight">Diesel/Freight +6%</button>
+        <button type="button" class="secondary" data-market-preset="bag">Bag Price +4%</button>
+        <button type="button" class="secondary" data-market-preset="kiln">Kiln/Power Cost +5%</button>
+        <button type="button" class="secondary" data-market-preset="monsoon">Monsoon Demand Dip -8%</button>
+        <button type="button" class="primary-shortcut" data-import-market-rates>Import Market Rates (.csv)</button>
+        <button type="button" class="secondary admin-control" data-reset-market-rates>Reset Saved Market Rates</button>
+        <a href="#" class="market-sample-link" data-download-market-sample>Download Sample Rate CSV</a>
+      </div>
+    </div>
+    <div class="market-factor-grid">
+      <label>Bag price <output data-market-output="bagPriceDeltaPct">0%</output>
+        <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="bagPriceDeltaPct" aria-label="Bag price adjustment percentage" />
+      </label>
+      <label>Transport / freight <output data-market-output="freightDeltaPct">0%</output>
+        <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="freightDeltaPct" aria-label="Transport cost adjustment percentage" />
+      </label>
+      <label>Manufacturing cost <output data-market-output="mfgCostDeltaPct">0%</output>
+        <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="mfgCostDeltaPct" aria-label="Manufacturing cost adjustment percentage" />
+      </label>
+      <label>Storage cost <output data-market-output="storageCostDeltaPct">0%</output>
+        <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="storageCostDeltaPct" aria-label="Storage cost adjustment percentage" />
+      </label>
+      <label>Demand / quantity <output data-market-output="demandDeltaPct">0%</output>
+        <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="demandDeltaPct" aria-label="Demand adjustment percentage" />
+      </label>
+    </div>
+    <div class="market-controls-footer">
+      <div class="market-feedback">
+        <span data-market-status role="status" aria-live="polite">Baseline values are active.</span>
+        <div class="market-recovery-actions" data-market-actions hidden>
+          <button type="button" class="secondary" data-market-retry>Retry market output</button>
+          <button type="button" class="secondary" data-market-open-datasets>Choose a dataset</button>
+        </div>
+      </div>
+      <button type="button" class="primary-shortcut market-save-button">Save Market Snapshot</button>
+    </div>
+  </section>
+    <section class="market-kpi-grid" data-market-kpis aria-label="Daily market KPIs"></section>
+
+  <section class="kpi-grid">
+    <div class="kpi-card kpi-records">
+      <div class="kpi-card-copy">
+        <div class="kpi-label">Total Records</div>
+        <div class="kpi-value" id="kpiRows">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">0 visible with current filters</div>
+      </div>
+      <div class="kpi-ring" id="rowsRing" role="img" aria-label="All records visible">
+        <span aria-hidden="true">↗</span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-heading">
+        <div class="kpi-label" id="kpiNumLabel">Numeric Metric Total</div>
+        <span class="kpi-icon purple" aria-hidden="true">Σ</span>
+      </div>
+      <div class="kpi-value" id="kpiNumSum">—</div>
+      <div class="kpi-sub" id="kpiNumAvg">Avg: —</div>
+      <div class="kpi-progress"><span id="numericProgress"></span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-heading">
+        <div class="kpi-label">Detected Columns</div>
+        <span class="kpi-icon blue" aria-hidden="true">▥</span>
+      </div>
+      <div class="kpi-value" id="kpiCols">0</div>
+      <div class="kpi-sub">Fields in active dataset</div>
+      <div class="kpi-progress"><span id="columnProgress"></span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-card-heading">
+        <div class="kpi-label" id="kpiCatLabel">Distinct Categories</div>
+        <span class="kpi-icon green" aria-hidden="true">◉</span>
+      </div>
+      <div class="kpi-value" id="kpiCatCount">—</div>
+      <div class="kpi-sub" id="kpiTopCat">Top: —</div>
+      <div class="kpi-progress"><span id="categoryProgress"></span></div>
+    </div>
+  </section>
+
+  <section id="numericSummaryCards" class="numeric-summary-grid" aria-label="Numeric field summaries" hidden></section>
+
+  <section class="card overall-summary-section" id="overallSummarySection" aria-labelledby="overallSummaryHeading">
+    <div class="overall-summary-header">
+      <div>
+        <p class="section-eyebrow">DATA-DRIVEN REPORT</p>
+        <h2 id="overallSummaryHeading">Overall Summary &amp; AI Insights</h2>
+        <p id="overallSummaryDataset">Select a dataset to generate a live summary.</p>
+      </div>
+      <button type="button" class="secondary" id="refreshOverallSummaryBtn">Refresh Insights</button>
+    </div>
+    <div class="overall-summary-grid" aria-label="Overall summary">
+      <article class="overall-summary-card">
+        <span>Active dataset</span>
+        <strong id="summaryDatasetName">No dataset</strong>
+        <small id="summaryDatasetMeta">0 rows · 0 fields</small>
+      </article>
+      <article class="overall-summary-card">
+        <span>Data coverage</span>
+        <strong id="summaryCoverage">—</strong>
+        <small id="summaryCoverageMeta">Date range unavailable</small>
+      </article>
+      <article class="overall-summary-card">
+        <span>Primary metric</span>
+        <strong id="summaryMetricValue">—</strong>
+        <small id="summaryMetricMeta">No numeric metric selected</small>
+      </article>
+      <article class="overall-summary-card">
+        <span>Top category</span>
+        <strong id="summaryCategoryValue">—</strong>
+        <small id="summaryCategoryMeta">No category selected</small>
+      </article>
+    </div>
+    <div class="insights-layout">
+      <article class="insights-narrative">
+        <div class="insights-heading">
+          <span class="insights-badge">AI</span>
+          <h3>Overall Summary</h3>
+        </div>
+        <p id="overallSummaryNarrative">Load an authorized dataset to summarize its records, coverage, and key measures.</p>
+      </article>
+      <article class="insights-list-card">
+        <h3>AI Insights</h3>
+        <div id="overallInsightsList" class="overall-insights-list">
+          <p class="insights-empty">Dataset insights will appear here after loading.</p>
+        </div>
+      </article>
+    </div>
+    <section class="dataset-assistant" aria-labelledby="datasetAssistantHeading">
+      <div class="dataset-assistant-heading">
+        <div>
+          <p class="section-eyebrow">INTERACTIVE DATA ASSISTANT</p>
+          <h3 id="datasetAssistantHeading">Ask for suggestions or actions</h3>
+          <p>Local insights are computed from the active dataset. Suggested actions always ask before they run. External AI is optional and receives aggregate statistics only, which may still contain sensitive business information.</p>
+        </div>
+      </div>
+      <div class="assistant-prompt-chips" aria-label="Suggested questions">
+        <button type="button" class="secondary" data-assistant-prompt="How can I improve this dataset?">How can I improve this?</button>
+        <button type="button" class="secondary" data-assistant-prompt="What are the key trends?">Show key trends</button>
+        <button type="button" class="secondary" data-assistant-prompt="What should I investigate?">What should I investigate?</button>
+      </div>
+      <div id="assistantConversation" class="assistant-conversation" role="log" aria-live="polite" aria-relevant="additions">
+        <p class="assistant-welcome">Ask about this dataset, request recommendations, or ask the assistant to run an analysis.</p>
+      </div>
+      <form id="assistantQuestionForm" class="assistant-question-form">
+        <label class="sr-only" for="assistantQuestion">Ask a question about this dataset</label>
+        <input id="assistantQuestion" type="text" maxlength="400" placeholder="Ask about trends, data quality, or possible improvements…" autocomplete="off" />
+        <button type="submit" class="primary-shortcut" id="assistantSendButton">Ask</button>
+      </form>
+      <label class="assistant-ai-consent" for="assistantUseAi">
+        <input id="assistantUseAi" type="checkbox" />
+        <span>Use configured external AI for this question (sends aggregate statistics, not row-level records; values may be sensitive)</span>
+      </label>
+      <p id="assistantStatus" class="assistant-status" role="status" aria-live="polite"></p>
+    </section>
+  </section>
+
+  <section class="charts-grid" id="analyticsSection">
+    <div class="card" style="margin-bottom:0;">
+      <div class="chart-header">
+        <div><p class="section-eyebrow">DISTRIBUTION</p><h3>Category breakdown</h3></div>
+        <select id="catColSelect"></select>
+      </div>
+      <canvas id="barCanvas" width="640" height="240" role="img" aria-label="Bar chart showing category counts"></canvas>
+    </div>
+
+    <div class="card" style="margin-bottom:0;">
+      <div class="chart-header">
+        <div><p class="section-eyebrow">PERFORMANCE</p><h3>Numeric trend</h3></div>
+        <select id="numColSelect"></select>
+      </div>
+      <canvas id="lineCanvas" width="640" height="240" role="img" aria-label="Line chart showing numeric values across rows"></canvas>
+    </div>
+  </section>
+
+  <section class="card tableau-section" id="tableauSection" aria-labelledby="tableauHeading">
+    <div class="tableau-header">
+      <div>
+        <h2 id="tableauHeading">Tableau Analytics</h2>
+        <p>Embed a Tableau view or dashboard in Corevista, or use the connection steps below to build a new workbook.</p>
+      </div>
+    </div>
+
+    <form id="tableauForm" class="tableau-form" novalidate>
+      <label for="tableauUrl">Tableau view or dashboard URL</label>
+      <div class="tableau-url-controls">
+        <input id="tableauUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://tableau.example.com/views/..." aria-describedby="tableauUrlHelp tableauStatus" required />
+        <button type="submit">Load Tableau View</button>
+      </div>
+      <p class="tableau-help" id="tableauUrlHelp">Use the full view URL. The Tableau site must allow embedding, and viewers must have permission to access it.</p>
+      <div class="tableau-status" id="tableauStatus" role="status" aria-live="polite">Enter a Tableau URL to load an embedded view.</div>
+    </form>
+
+    <div class="tableau-view" id="tableauView">
+      <div class="tableau-view-controls">
+        <button type="button" class="secondary" id="reloadTableauBtn" disabled>Reload</button>
+        <button type="button" class="secondary" id="fullscreenTableauBtn" aria-pressed="false" disabled>Fullscreen</button>
+      </div>
+      <div class="tableau-frame" id="tableauFrameContainer">
+        <div class="tableau-placeholder" id="tableauPlaceholder">Your Tableau view will appear here after you load a URL.</div>
+        <iframe id="tableauFrame" title="Embedded Tableau view" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      </div>
+    </div>
+
+    <div class="tableau-guide">
+      <h3>Connect Tableau Desktop or Tableau Cloud</h3>
+      <div class="tableau-guide-grid">
+        <article class="tableau-guide-card">
+          <h4>Use an exported CSV</h4>
+          <ol>
+            <li>In Corevista, select a dataset, apply any filters you want, and choose <strong>Export CSV</strong>. The export contains the currently visible rows.</li>
+            <li>In Tableau Desktop, connect to <strong>Text File</strong> and select the downloaded CSV. In Tableau Cloud, create a workbook and upload or connect to the CSV file, subject to your site permissions.</li>
+            <li>Check the field types, create your views, and publish or save the workbook. Paste its view URL above to embed it here.</li>
+          </ol>
+        </article>
+        <article class="tableau-guide-card">
+          <h4>Use the Corevista REST API</h4>
+          <ol>
+            <li>Request <code>GET http://localhost:8000/api/datasets/{datasetId}/rows</code> for the dataset’s JSON rows.</li>
+            <li>Connect through a Web Data Connector, compatible custom connector, or data-preparation layer that supports JSON and send <code>Authorization: Bearer &lt;JWT&gt;</code>.</li>
+            <li>For Tableau Cloud, use a deployed Corevista host and publish a connector or data source that can securely reach the API and refresh credentials. Do not put JWTs in URLs or expose them in a workbook.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section id="warehouseDriversView" class="view-panel warehouse-drivers-page" hidden>
+    <iframe id="warehouseDriversFrame" class="warehouse-drivers-frame" src="/operations-portal.html" title="Warehouse &amp; Driver Details"></iframe>
+  </section>
+
+  <section id="explorerView" class="view-panel explorer-page" hidden>
+    <div class="explorer-page-heading">
+      <div>
+        <p class="dashboard-eyebrow">ROW-LEVEL ANALYSIS</p>
+        <h2>Data Explorer</h2>
+        <p id="explorerDatasetInfo">Inspect and search every row in the active dataset.</p>
+      </div>
+      <button type="button" id="explorerRefreshBtn" class="refresh-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+        Refresh rows
+      </button>
+    </div>
+    <section class="market-controls card" data-market-controls aria-label="Daily market controls">
+      <div class="market-controls-heading">
+        <div>
+          <p class="section-eyebrow">MARKET OUTPUT ENGINE</p>
+          <h2>Daily market controls</h2>
+          <p>Choose a scenario date; market changes apply across the full dataset.</p>
+        </div>
+        <label class="market-mode-label">Mode
+          <select data-market-mode aria-label="Market output mode">
+            <option value="baseline">Baseline</option>
+            <option value="feed">Daily Market Feed</option>
+            <option value="custom">Custom Market Simulation</option>
+          </select>
+        </label>
+      </div>
+      <div class="market-date-row">
+        <label>Market date
+          <span class="market-date-control">
+            <button type="button" class="secondary market-step" data-market-step="-1" aria-label="Previous day">‹</button>
+            <input type="date" data-market-date aria-label="Market date" />
+            <button type="button" class="secondary market-step" data-market-step="1" aria-label="Next day">›</button>
+          </span>
+        </label>
+        <div class="market-presets" aria-label="Market presets">
+          <button type="button" class="secondary" data-market-preset="baseline">Reset Baseline</button>
+          <button type="button" class="secondary" data-market-preset="freight">Diesel/Freight +6%</button>
+          <button type="button" class="secondary" data-market-preset="bag">Bag Price +4%</button>
+          <button type="button" class="secondary" data-market-preset="kiln">Kiln/Power Cost +5%</button>
+          <button type="button" class="secondary" data-market-preset="monsoon">Monsoon Demand Dip -8%</button>
+          <button type="button" class="primary-shortcut" data-import-market-rates>Import Market Rates (.csv)</button>
+          <button type="button" class="secondary admin-control" data-reset-market-rates>Reset Saved Market Rates</button>
+          <a href="#" class="market-sample-link" data-download-market-sample>Download Sample Rate CSV</a>
+        </div>
+      </div>
+      <div class="market-factor-grid">
+        <label>Bag price <output data-market-output="bagPriceDeltaPct">0%</output>
+          <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="bagPriceDeltaPct" aria-label="Bag price adjustment percentage" />
+        </label>
+        <label>Transport / freight <output data-market-output="freightDeltaPct">0%</output>
+          <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="freightDeltaPct" aria-label="Transport cost adjustment percentage" />
+        </label>
+        <label>Manufacturing cost <output data-market-output="mfgCostDeltaPct">0%</output>
+          <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="mfgCostDeltaPct" aria-label="Manufacturing cost adjustment percentage" />
+        </label>
+        <label>Storage cost <output data-market-output="storageCostDeltaPct">0%</output>
+          <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="storageCostDeltaPct" aria-label="Storage cost adjustment percentage" />
+        </label>
+        <label>Demand / quantity <output data-market-output="demandDeltaPct">0%</output>
+          <input type="range" min="-20" max="20" step="0.5" value="0" data-market-factor="demandDeltaPct" aria-label="Demand adjustment percentage" />
+        </label>
+      </div>
+      <div class="market-controls-footer">
+        <div class="market-feedback">
+          <span data-market-status role="status" aria-live="polite">Baseline values are active.</span>
+          <div class="market-recovery-actions" data-market-actions hidden>
+            <button type="button" class="secondary" data-market-retry>Retry market output</button>
+            <button type="button" class="secondary" data-market-open-datasets>Choose a dataset</button>
+          </div>
+        </div>
+        <button type="button" class="primary-shortcut market-save-button">Save Market Snapshot</button>
+      </div>
+    </section>
+    <section class="market-kpi-grid" data-market-kpis aria-label="Daily market KPIs"></section>
+    <section class="card record-section" id="recordsSection" aria-labelledby="recordsHeading">
+      <div class="record-header">
+        <div>
+          <p class="section-eyebrow">ACTIVE DATASET <span id="explorerDatasetId"></span></p>
+          <h2 id="recordsHeading">Dataset records</h2>
+        </div>
+        <div class="record-tools">
+          <input id="searchInput" type="search" placeholder="Search rows across all columns..." aria-label="Search rows across all columns" />
+          <select id="columnFilter" aria-label="Search within column">
+            <option value="__ALL__">All Columns</option>
+          </select>
+          <button type="button" id="clearExplorerFiltersBtn" class="secondary">Clear filters</button>
+          <details id="columnPicker" class="column-picker">
+            <summary id="columnPickerSummary" aria-label="Select columns to display">Select columns</summary>
+            <div class="column-picker-panel">
+              <div class="column-picker-heading">Columns to display</div>
+              <div class="column-picker-actions">
+                <button type="button" id="selectAllColumnsBtn" class="secondary">Select all</button>
+                <button type="button" id="clearVisibleColumnsBtn" class="secondary">Clear</button>
+              </div>
+              <div id="columnPickerOptions" class="column-picker-options" role="group" aria-label="Visible data columns"></div>
+            </div>
+          </details>
+          <button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
+        </div>
+      </div>
+      <div class="explorer-table-meta">
+        <span id="tablePageSummary">Showing 0 rows</span>
+        <label for="pageSizeSelect">Rows per page
+          <select id="pageSizeSelect" aria-label="Rows per page">
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-container" id="tableContainer">
+        <div class="empty-state">Load a dataset to inspect its rows.</div>
+      </div>
+      <div class="table-pagination" aria-label="Table pagination">
+        <span id="paginationSummary">No rows</span>
+        <div>
+          <button type="button" id="previousPageBtn" class="secondary" disabled>Previous</button>
+          <span id="pageIndicator">Page 0 of 0</span>
+          <button type="button" id="nextPageBtn" class="secondary" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="datasetsView" class="view-panel datasets-page" hidden>
+    <div class="datasets-page-heading">
+      <div>
+        <p class="dashboard-eyebrow">DATA MANAGEMENT</p>
+        <h2>Datasets &amp; Upload</h2>
+        <p>Upload a spreadsheet or choose a dataset to explore.</p>
+      </div>
+      <div class="datasets-shortcuts">
+        <button type="button" id="openDashboardBtn" class="secondary">Go to Dashboard</button>
+        <button type="button" id="openExplorerBtn" class="primary-shortcut">Open Data Explorer</button>
+      </div>
+    </div>
+    <div class="datasets-workspace-grid">
+      <form id="uploadForm" class="dataset-uploader card" novalidate>
+        <div class="datasets-card-heading">
+          <div class="upload-card-icon" aria-hidden="true">↑</div>
+          <div>
+            <h2>Upload spreadsheet</h2>
+            <p>CSV or Excel workbook, up to 10 MB.</p>
+          </div>
+        </div>
+        <label class="upload-dropzone" for="datasetFile">
+          <span class="upload-dropzone-icon" aria-hidden="true">↥</span>
+          <strong>Choose a file to upload</strong>
+          <span>Accepted formats: .csv, .xlsx</span>
+          <span class="file-picker-button">Browse files</span>
+        </label>
+        <input id="datasetFile" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+        <p class="selected-file" id="selectedFileName">No file selected</p>
+        <label class="form-field-label" for="datasetName">Custom dataset name <span>(optional)</span></label>
+        <input id="datasetName" type="text" placeholder="e.g. Q4 Production Report" aria-label="Optional dataset name" maxlength="255" />
+        <div id="uploadFeedback" class="upload-feedback" role="status" aria-live="polite"></div>
+        <div id="uploadResult" class="upload-result" hidden>
+          <div class="upload-result-heading"><span class="success-check">✓</span><strong>Dataset uploaded successfully</strong></div>
+          <dl>
+            <div><dt>Dataset ID</dt><dd id="uploadResultId">—</dd></div>
+            <div><dt>File name</dt><dd id="uploadResultFile">—</dd></div>
+            <div><dt>Rows imported</dt><dd id="uploadResultRows">—</dd></div>
+            <div><dt>Status</dt><dd id="uploadResultStatus">—</dd></div>
+          </dl>
+        </div>
+        <button type="submit" id="uploadBtn" class="upload-submit">Upload Dataset</button>
+      </form>
+
+      <section class="dataset-history-card card" aria-labelledby="datasetHistoryHeading">
+        <div class="datasets-card-heading">
+          <div>
+            <p class="section-eyebrow">YOUR WORKSPACE</p>
+            <h2 id="datasetHistoryHeading">Dataset history</h2>
+            <p>Choose an existing dataset or enter its ID.</p>
+          </div>
+        </div>
+        <div class="history-load-controls">
+          <label for="historyDatasetSelect">Select a dataset</label>
+          <div class="history-select-row">
+            <select id="historyDatasetSelect" aria-label="Select a dataset from history">
+              <option value="">No datasets loaded</option>
+            </select>
+            <button type="button" id="loadHistoryDatasetBtn" class="primary-shortcut">Load</button>
+          </div>
+        </div>
+        <div class="manual-dataset-controls">
+          <label for="datasetIdInput">Or load by Dataset ID</label>
+          <div class="history-select-row">
+            <input id="datasetIdInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter dataset ID" />
+            <button type="button" id="loadDatasetIdBtn" class="secondary">Load ID</button>
+          </div>
+        </div>
+        <div id="datasetSwitchMessage" class="dataset-switch-message" role="status" aria-live="polite"></div>
+        <div class="history-list-heading"><span>RECENT DATASETS</span><span id="datasetHistoryCount">0</span></div>
+        <div id="datasetHistory" class="dataset-history-list">
+          <div class="history-empty">Your datasets will appear here after upload.</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="profileView" class="view-panel profile-page" hidden>
+    <div class="profile-page-heading">
+      <div>
+        <p class="dashboard-eyebrow">ACCOUNT</p>
+        <h2>Profile</h2>
+        <p>Your account, authentication, and Corevista connection status.</p>
+      </div>
+      <button type="button" id="profileCheckBtn" class="secondary">Check connection</button>
+    </div>
+    <div class="profile-grid">
+      <section class="card profile-identity-card" aria-labelledby="profileName">
+        <div class="profile-identity">
+          <div class="profile-avatar" id="profileAvatar" aria-hidden="true">C</div>
+          <div>
+            <p class="section-eyebrow">SIGNED IN AS</p>
+            <h3 id="profileName">—</h3>
+            <p id="profileEmail">Email not available</p>
+          </div>
+        </div>
+        <div class="profile-detail-list">
+          <div><span>JWT authentication</span><strong id="profileAuthStatus" class="profile-status pending">Checking…</strong></div>
+          <div><span>Backend API</span><strong id="profileApiStatus" class="profile-status pending">Checking connection…</strong></div>
+          <div><span>API endpoint</span><strong id="profileApiEndpoint">http://localhost:8000</strong></div>
+        </div>
+      </section>
+      <section class="card profile-dataset-card" aria-labelledby="profileDatasetHeading">
+        <p class="section-eyebrow">CURRENT WORKSPACE</p>
+        <h3 id="profileDatasetHeading">Active dataset</h3>
+        <div class="profile-dataset-summary">
+          <span id="profileDatasetName">No dataset selected</span>
+          <strong id="profileDatasetId">Dataset ID —</strong>
+          <strong id="profileDatasetRows">0 rows · 0 columns</strong>
+        </div>
+        <button type="button" id="profileDatasetButton" class="secondary">View datasets</button>
+      </section>
+    </div>
+    <section class="card profile-security-card">
+      <div>
+        <p class="section-eyebrow">SESSION</p>
+        <h3>Sign out of Corevista</h3>
+        <p>Logging out removes the stored authentication token from this browser.</p>
+      </div>
+      <button type="button" id="profileLogoutBtn" class="profile-logout-button">Log Out</button>
+    </section>
+  </section>
+
+  <section id="purchaseBillsView" class="view-panel purchase-bills-page" hidden>
+    <div class="purchase-bills-heading">
+      <div>
+        <p class="dashboard-eyebrow">PURCHASE DOCUMENTS</p>
+        <h2>Purchase Bills</h2>
+        <p>Browse purchase bill records and securely view or download their files.</p>
+      </div>
+    </div>
+    <form id="purchaseBillsFilterForm" class="purchase-bills-filter card">
+      <label for="purchaseBillsSearch">Search bill no, purchase ref, or vendor</label>
+      <div>
+        <input id="purchaseBillsSearch" type="search" placeholder="Search bills..." />
+        <button type="submit" class="secondary">Search</button>
+      </div>
+    </form>
+    <section id="billAdminTools" class="bill-admin-tools card" aria-labelledby="billUploadHeading" hidden>
+      <div>
+        <p class="section-eyebrow">ADMINISTRATION</p>
+        <h3 id="billUploadHeading">Upload a purchase bill</h3>
+      </div>
+      <form id="purchaseBillUploadForm" class="purchase-bill-upload-form" enctype="multipart/form-data">
+        <label>Bill number<input name="billNumber" maxlength="120" required /></label>
+        <label>Purchase ref<input name="purchaseRef" maxlength="120" /></label>
+        <label>Vendor name<input name="vendorName" maxlength="180" required /></label>
+        <label>Bill date<input name="billDate" type="date" required /></label>
+        <label>Amount<input name="amount" type="number" min="0" step="0.01" required /></label>
+        <label>Recipient viewer
+          <select id="recipientViewerSelect" name="recipientUserId" required>
+            <option value="">Loading viewers…</option>
+          </select>
+        </label>
+        <label class="bill-file-field">Bill file<input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,application/pdf,image/jpeg,image/png,image/gif,image/webp" required /></label>
+        <p id="purchaseBillUploadStatus" class="purchase-bill-upload-status" role="status" aria-live="polite"></p>
+        <button id="uploadPurchaseBillBtn" type="submit" class="primary-shortcut" disabled>Upload Bill</button>
+      </form>
+    </section>
+    <p id="purchaseBillsStatus" class="purchase-bills-status" role="status" aria-live="polite">Loading purchase bills…</p>
+    <div class="purchase-bills-table-wrap card">
+      <table class="purchase-bills-table">
+        <thead>
+          <tr><th>Bill No</th><th>Purchase Ref</th><th>Vendor</th><th>Date</th><th>Amount</th><th>Recipient</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="purchaseBillsRows">
+          <tr><td colspan="7">Open Purchase Bills to load the list.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="reportsView" class="view-panel reports-page" hidden>
+    <div class="reports-page-heading">
+      <div>
+        <p class="dashboard-eyebrow">ANALYSIS WORKSPACE</p>
+        <h2>Custom Reports</h2>
+        <p>Save reusable filters for your loaded dataset rows and export report results.</p>
+      </div>
+    </div>
+    <div id="reportsSourceNotice" class="reports-source-notice" role="status" aria-live="polite"></div>
+    <div class="reports-layout">
+      <form id="reportForm" class="card report-create-card">
+        <div class="datasets-card-heading">
+          <div class="upload-card-icon" aria-hidden="true">＋</div>
+          <div><h2>Create a report view</h2><p>Save a dataset and filter combination for quick access.</p></div>
+        </div>
+        <label class="form-field-label" for="reportTitleInput">Report name</label>
+        <input id="reportTitleInput" type="text" maxlength="160" placeholder="e.g. North plant revenue" required />
+        <label class="form-field-label" for="reportDatasetSelect">Dataset</label>
+        <select id="reportDatasetSelect" required>
+          <option value="">Select a dataset</option>
+        </select>
+        <label class="form-field-label" for="reportSearchInput">Search term <span>(optional)</span></label>
+        <input id="reportSearchInput" type="search" placeholder="Filter rows by a value" />
+        <label class="form-field-label" for="reportColumnSelect">Search within</label>
+        <select id="reportColumnSelect">
+          <option value="__ALL__">All columns</option>
+        </select>
+        <div id="reportFormStatus" class="report-form-status" role="status" aria-live="polite"></div>
+        <button type="submit" id="saveReportBtn" class="primary-shortcut">Save Report View</button>
+      </form>
+
+      <section class="card saved-reports-card" aria-labelledby="savedReportsHeading">
+        <div class="saved-reports-heading">
+          <div>
+            <p class="section-eyebrow">SAVED VIEWS</p>
+            <h2 id="savedReportsHeading">Your reports</h2>
+          </div>
+          <input id="reportsSearchInput" type="search" placeholder="Filter saved reports..." aria-label="Filter saved reports" />
+        </div>
+        <div id="reportsList" class="reports-list">
+          <div class="reports-empty">Loading saved reports…</div>
+        </div>
+      </section>
+    </div>
+  </section>
+  </main>
+  </div>
+</div>
+
+<div id="rowDetailOverlay" class="row-detail-overlay" hidden>
+  <section class="row-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="rowDetailTitle">
+    <div class="row-detail-header">
+      <div><p class="section-eyebrow">ROW DETAILS</p><h2 id="rowDetailTitle">Selected row</h2></div>
+      <button type="button" id="closeRowDetailBtn" class="row-detail-close" aria-label="Close row details">×</button>
+    </div>
+    <dl id="rowDetailContent" class="row-detail-content"></dl>
+  </section>
+</div>
+
+<dialog id="purchaseBillDialog" class="purchase-bill-dialog" aria-labelledby="purchaseBillDialogTitle">
+  <div class="purchase-bill-dialog-header">
+    <div>
+      <p class="section-eyebrow">PURCHASE DOCUMENT</p>
+      <h2 id="purchaseBillDialogTitle">Bill file</h2>
+    </div>
+    <button type="button" id="closePurchaseBillDialog" class="row-detail-close" aria-label="Close bill preview">×</button>
+  </div>
+  <p id="purchaseBillPreviewStatus" class="purchase-bill-preview-status" role="status" aria-live="polite">Loading file…</p>
+  <div id="purchaseBillPreview" class="purchase-bill-preview">
+    <iframe id="purchaseBillPdfFrame" title="Purchase bill PDF" hidden></iframe>
+    <img id="purchaseBillImage" alt="Purchase bill preview" hidden />
+    <p id="purchaseBillUnsupported" hidden>This file cannot be previewed in the browser. Use Download to view it.</p>
+  </div>
+  <div class="purchase-bill-dialog-actions">
+    <a id="downloadPurchaseBill" class="primary-shortcut" href="#" download hidden>Download</a>
+  </div>
+</dialog>
+
+<input id="marketRatesFile" type="file" accept=".csv,text/csv" hidden />
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "corevista-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "node server.cjs",
+    "start": "node server.cjs",
+    "build": "node --check app.js && node --check analytics.js && node --check sales-forecast.js && node --check operations-portal.js && node --check portal-login.js && node --check server.cjs"
+  }
+}
