@@ -4,6 +4,8 @@ Login Portals -
 Corevista uses a role-based login gateway that routes each user to a dedicated portal and dashboard based on their assigned permissions:
 1. Portal Selector
 <img width="1755" height="872" alt="image" src="https://github.com/user-attachments/assets/7246289c-3ada-4753-a446-a02b4bcceadf" />
+
+
 2. Admin Portal
 
 <img width="886" height="836" alt="image" src="https://github.com/user-attachments/assets/e5e24168-7968-4601-a26d-c0d8b9aed8dc" />
